@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sora Quinn - MONOLITH TATTOO STUDIO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#dac49b",
+                      "secondary-fixed": "#f7e0b5",
+                      "error": "#ffb4ab",
+                      "primary-fixed": "#e2e2e2",
+                      "surface-container": "#201f1f",
+                      "surface": "#131313",
+                      "outline-variant": "#444748",
+                      "inverse-primary": "#5d5f5f",
+                      "error-container": "#93000a",
+                      "surface-dim": "#131313",
+                      "inverse-surface": "#e5e2e1",
+                      "secondary-fixed-dim": "#dac49b",
+                      "on-surface": "#e5e2e1",
+                      "background": "#131313",
+                      "surface-container-low": "#1c1b1b",
+                      "primary-container": "#e2e2e2",
+                      "tertiary-container": "#ffdad5",
+                      "surface-container-high": "#2a2a2a",
+                      "on-error-container": "#ffdad6",
+                      "on-primary": "#2f3131",
+                      "surface-container-lowest": "#0e0e0e",
+                      "secondary-container": "#544525",
+                      "surface-variant": "#353534",
+                      "surface-tint": "#c6c6c7",
+                      "primary": "#ffffff",
+                      "on-surface-variant": "#c4c7c8",
+                      "on-background": "#e5e2e1",
+                      "on-tertiary-fixed": "#410002",
+                      "tertiary-fixed": "#ffdad5",
+                      "tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#93000a",
+                      "on-error": "#690005",
+                      "on-secondary-container": "#c8b38a",
+                      "on-primary-container": "#636565",
+                      "on-primary-fixed-variant": "#454747",
+                      "on-secondary": "#3c2e11",
+                      "on-tertiary-container": "#c71619",
+                      "on-tertiary": "#690005",
+                      "outline": "#8e9192",
+                      "on-secondary-fixed": "#251a01",
+                      "surface-container-highest": "#353534",
+                      "on-primary-fixed": "#1a1c1c",
+                      "tertiary-fixed-dim": "#ffb4ab",
+                      "inverse-on-surface": "#313030",
+                      "on-secondary-fixed-variant": "#544525",
+                      "surface-bright": "#3a3939",
+                      "primary-fixed-dim": "#c6c6c7",
+                      "border-muted": "#353534"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "unit": "4px",
+                      "margin-mobile": "20px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Geist"
+                      ],
+                      "headline-lg": [
+                              "Geist"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono", "Geist"
+                      ],
+                      "display-lg": [
+                              "Geist"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "body-lg": [
+                              "Geist"
+                      ],
+                      "display": [
+                              "Geist"
+                      ],
+                      "label-md": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "72px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md text-body-md antialiased selection:bg-surface-variant selection:text-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-background/80 backdrop-blur-md border-b border-border-muted bg-background dark:bg-background text-primary dark:text-primary">
+<div class="text-headline-md font-headline-md font-bold tracking-tighter text-primary">MONOLITH</div>
+<div class="hidden md:flex gap-gutter font-label-md text-label-md">
+<a class="text-primary font-bold border-b border-primary pb-1 scale-95 transition-transform hover:text-primary transition-colors duration-300" href="#">Artists</a>
+<a class="text-on-surface-variant scale-95 transition-transform hover:text-primary transition-colors duration-300" href="#">Gallery</a>
+<a class="text-on-surface-variant scale-95 transition-transform hover:text-primary transition-colors duration-300" href="#">Studio</a>
+<a class="text-on-surface-variant scale-95 transition-transform hover:text-primary transition-colors duration-300" href="#">Aftercare</a>
+</div>
+<button class="bg-primary text-background font-label-md text-label-md px-4 py-2 rounded-DEFAULT hover:bg-tertiary-fixed transition-colors">Book Now</button>
+</nav>
+<main class="pt-24 md:pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-32">
+<!-- Hero Section -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center reveal active">
+<div class="md:col-span-5 h-[60vh] md:h-[80vh] w-full relative border border-border-muted rounded-DEFAULT overflow-hidden">
+<img alt="Dramatically lit, edgy black and white portrait of a female tattoo artist with intricate fine-line tattoos on her neck and arms. She has a sharp, focused expression, short dark hair, and is wearing a simple black t-shirt. High contrast, studio lighting, professional photography, monochrome aesthetic." class="w-full h-full object-cover grayscale opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaYNbejry4ZfO1koxrGD2ocbOhMa6A-va9XGy7oIMrIBYu_gl3gMEhM3tsOmv53c4GZS_A_EDKqd69nNgYasPm5fDZQc8jPpbZLkXniggSXvL411Uhw5ge6Dr-LJEcEx-y_nNcQ073l4iSfbe7eQg1mS4PUefpHZYCG2Vw-KWS0vpoL8eb4FFedOqF-iyl55w5l4N92nU-jrYmD4WgG-RVEvx4aYB_gPtt53gCEo4erU-BECTDsl2elJUlsWGiVUOixy572TyW8LJR"/>
+</div>
+<div class="md:col-span-7 flex flex-col justify-center space-y-8 md:pl-12">
+<h1 class="font-display text-display tracking-tighter text-primary">Sora Quinn</h1>
+<div class="flex flex-wrap gap-4">
+<div class="border border-border-muted rounded-full px-4 py-2 font-label-sm text-label-sm text-primary bg-surface-container uppercase tracking-wider">Experience: 8 Years</div>
+<div class="border border-border-muted rounded-full px-4 py-2 font-label-sm text-label-sm text-primary bg-surface-container uppercase tracking-wider">Specialty: Fine-line Micro-realism</div>
+<div class="border border-border-muted rounded-full px-4 py-2 font-label-sm text-label-sm text-primary bg-surface-container uppercase tracking-wider">Base: London</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface max-w-2xl text-on-surface-variant">
+                    Specializing in delicate botanical arrangements and sharp geometric shapes, Sora Quinn brings 8 years of dedicated focus to fine-line micro-realism. Her approach merges architectural precision with organic flow, resulting in monochromatic compositions that sit naturally on the skin. Every piece is a meticulously calculated execution of line weight and negative space.
+                </p>
+<div class="pt-4">
+<button class="border border-primary text-primary px-8 py-4 font-label-md text-label-md uppercase tracking-wider hover:bg-primary hover:text-background transition-colors duration-300 rounded-DEFAULT">
+                        BOOK THIS ARTIST
+                    </button>
+</div>
+</div>
+</section>
+<!-- Quote Section -->
+<section class="reveal border-y border-border-muted py-16 md:py-24 text-center max-w-4xl mx-auto flex flex-col items-center justify-center space-y-8 active">
+<span class="material-symbols-outlined text-4xl text-border-muted">format_quote</span>
+<blockquote class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary italic">
+                "Precision is not just a technique; it is a respect for the human canvas."
+            </blockquote>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">— Sora Quinn</span>
+</section>
+<!-- Process & Precision Section -->
+<section class="reveal space-y-8 active">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-primary mb-6">Process &amp; Precision</h2>
+<p class="font-body-md text-on-surface-variant mb-4">
+                Sora's technique is rooted in an obsessive attention to detail and an intimate understanding of the skin's architecture. Utilizing a single needle approach, she achieves a level of fidelity that mimics traditional etching and stippling techniques.
+            </p>
+<p class="font-body-md text-on-surface-variant">
+                Every session begins with a meticulous digital drafting phase, ensuring that the geometric foundations perfectly complement the organic flow of the body before a single drop of ink is placed.
+            </p>
+</div>
+<div class="bg-surface-container p-8 border border-border-muted rounded-DEFAULT">
+<ul class="space-y-6">
+<li class="flex flex-col">
+<span class="font-headline-md text-primary">01. Consultation &amp; Concept</span>
+<span class="font-body-md text-on-surface-variant mt-2">Deep dive into the narrative and geometric requirements of your piece.</span>
+</li>
+<li class="flex flex-col">
+<span class="font-headline-md text-primary">02. Digital Architecture</span>
+<span class="font-body-md text-on-surface-variant mt-2">Precise mapping of lines and negative space tailored to your anatomy.</span>
+</li>
+<li class="flex flex-col">
+<span class="font-headline-md text-primary">03. Single-Needle Execution</span>
+<span class="font-body-md text-on-surface-variant mt-2">Painstaking application focusing on minimal trauma and crisp healing.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Recent Works -->
+<section class="reveal space-y-12 active">
+<div class="flex justify-between items-end border-b border-border-muted pb-4">
+<h2 class="font-headline-md text-headline-md text-primary">Recent Works</h2>
+<a class="font-label-sm text-label-sm text-on-surface-variant uppercase hover:text-primary transition-colors flex items-center gap-2" href="#">
+                    View Full Gallery <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="masonry-grid">
+<!-- Item 1 -->
+<div class="masonry-item relative group border border-border-muted overflow-hidden bg-surface-container-low rounded-DEFAULT">
+<img alt="Macro shot of a detailed fine-line micro-realism tattoo of a delicate botanical arrangement with sharp geometric shapes. Professional tattoo portfolio shot, monochrome, high resolution, sharp focus." class="w-full h-auto grayscale opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out" src="https://lh3.googleusercontent.com/aida/ADBb0ugTqOd3yYYzprrH2zCtxoLv5Zv18av76cPi1ZNHQNbffVOdSGeQybiRVJp-0MkMYH2xUf0t0NNbkqOkkIHeKhtX814ip2xH3H6laZAUgdg48yh7ku8aN1xaMpK-mnz737VUsTvxSSOkQU8XdpC0flVeXny84r9IlIP0nDAOXFU0nAvYNmgY60j5izkGTyniRLhQZ9Agd1OvTXNUNdu7OQnzRjmLPjG-TsCVR81weWnJm_59zit4BuvanRg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+<span class="font-label-sm text-label-sm text-primary uppercase">Botanical Geometric</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Micro-realism</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="masonry-item relative group border border-border-muted overflow-hidden bg-surface-container-low rounded-DEFAULT">
+<img alt="Detailed fine-line tattoo of a hummingbird amidst minimalist geometric constellations." class="w-full h-auto grayscale opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out" src="https://lh3.googleusercontent.com/aida/ADBb0uhrbkU0Bx372Bdvs5HOTa8c6PBFWAGnjk_819i086f4-X6kTZxM9IMnr3w_V7DDYTdNZ8AWdYpcdEJ494pNcEXHd9RGox4TST3iEm9Eki-GEdj0be8HoKOJbi-vb6AAVsZdft5uruBHCPuCFqhArPRylcgkUXYwfUB_l8IYszUuauJyV9hW-H1_STu75aiWDPTm5lPlIoOpv774H95xNey7_5HmKdVozTHhXviI3LzDrcqTAsdaZV1yr2g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+<span class="font-label-sm text-label-sm text-primary uppercase">Geometric Hummingbird</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Micro-realism</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="masonry-item relative group border border-border-muted overflow-hidden bg-surface-container-low rounded-DEFAULT">
+<img alt="Fine-line micro-realism tattoo of a single rose with geometric moon phases." class="w-full h-auto grayscale opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out" src="https://lh3.googleusercontent.com/aida/ADBb0ui7AGERC4SE885vP7-Xg3qqVT513Tq4KqXvfQVoL5w6jrLKtqIaVBoospJm0lzLaS0fMbUXX1H21MTj501G141wL18U_HD4Hi2O5nbpQ5wbwNtubUFARxwooBHv6ehKPBNDIoMK2QwrmNDmXOhn9T6IFDu5bdWALLs1YbYgpJF4NgtTmG76NLB8dBZk-n0SeXfiupahfIalCP_gqFiUvfnGzoGC4pTbetn5cmVyeZaCZ1eGSOqhepj4pMeB"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+<span class="font-label-sm text-label-sm text-primary uppercase">Lunar Rose</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Micro-realism</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Guest Spots -->
+<section class="reveal space-y-8 active border-t border-border-muted pt-16">
+<div class="flex flex-col items-center text-center space-y-8">
+<h2 class="font-headline-md text-primary uppercase tracking-widest">Upcoming Guest Spots</h2>
+<div class="w-full max-w-2xl border border-border-muted rounded-DEFAULT overflow-hidden">
+<div class="flex justify-between items-center p-6 border-b border-border-muted bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="text-left">
+<div class="font-headline-md text-primary">Berlin, DE</div>
+<div class="font-label-sm text-on-surface-variant">Der Grimm Tattoo</div>
+</div>
+<div class="text-right">
+<div class="font-label-md text-primary">Oct 12 - Oct 18</div>
+<div class="font-label-sm text-outline-variant uppercase mt-1">Fully Booked</div>
+</div>
+</div>
+<div class="flex justify-between items-center p-6 bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="text-left">
+<div class="font-headline-md text-primary">New York, US</div>
+<div class="font-label-sm text-on-surface-variant">Bang Bang NYC</div>
+</div>
+<div class="text-right">
+<div class="font-label-md text-primary">Nov 05 - Nov 12</div>
+<a class="font-label-sm text-primary underline hover:text-on-surface-variant transition-colors mt-1 block uppercase" href="#">Apply for Waitlist</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Booking CTA -->
+<section class="reveal relative overflow-hidden border border-border-muted rounded-DEFAULT bg-surface py-24 px-8 text-center flex flex-col items-center justify-center space-y-8 active" style="background-image: radial-gradient(circle at center, #1c1b1b 0%, #131313 100%);">
+<h3 class="font-headline-lg text-headline-lg text-primary max-w-xl mx-auto">Ready to begin your concept?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+                Consultations are currently open for the upcoming quarter. Priority is given to large-scale botanical and abstract geometric concepts.
+            </p>
+<button class="bg-primary text-background font-label-md text-label-md px-8 py-4 uppercase tracking-wider hover:bg-primary-fixed transition-colors duration-300 rounded-DEFAULT">
+                START YOUR JOURNEY WITH SORA
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-gutter border-t border-border-muted bg-background dark:bg-background">
+<div class="text-headline-md font-headline-md text-primary opacity-80 hover:opacity-100 transition-opacity">MONOLITH</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">
+            © 2024 MONOLITH TATTOO STUDIO. PRECISION IN INK.
+        </div>
+<div class="flex gap-6 font-label-sm text-label-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Artist Portal</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+                
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            // Trigger once on load
+            setTimeout(revealOnScroll, 100);
+        });
+    </script>
+</body></html>

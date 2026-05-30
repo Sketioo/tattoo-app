@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elias Vance - Monolith Tattoo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#444748",
+                        "on-primary-fixed": "#1a1c1c",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-container-lowest": "#0e0e0e",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#3a3939",
+                        "surface-tint": "#c6c6c7",
+                        "on-tertiary": "#2f3131",
+                        "primary-container": "#e2e2e2",
+                        "surface": "#0A0A0A",
+                        "on-secondary-fixed-variant": "#404752",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#404752",
+                        "secondary": "#c0c7d3",
+                        "background": "#000000",
+                        "surface-container-highest": "#353434",
+                        "outline": "#8e9192",
+                        "on-background": "#e5e2e1",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#c0c7d3",
+                        "on-secondary": "#2a313b",
+                        "on-secondary-fixed": "#151c25",
+                        "surface-variant": "#353434",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#454747",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-container": "#afb5c2",
+                        "text-muted": "#9CA3AF",
+                        "secondary-fixed": "#dce3f0",
+                        "primary-fixed": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface-dim": "#141313",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#e2e2e2",
+                        "tertiary": "#ffffff",
+                        "inverse-surface": "#e5e2e1",
+                        "border-muted": "#1F2937",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-primary": "#2f3131",
+                        "inverse-primary": "#5d5f5f",
+                        "surface-container": "#201f1f",
+                        "primary": "#ffffff",
+                        "on-tertiary-container": "#636565",
+                        "on-primary-container": "#636565"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "body-md": ["Geist"],
+                        "display": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+        
+        body {
+            background-color: #000000;
+            color: #e5e2e1;
+            font-family: 'Geist', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-item img {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border-muted transition-all duration-400 ease-in-out">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 w-full max-w-container-max mx-auto">
+<a class="font-display text-headline-md md:text-headline-lg text-primary tracking-tighter" href="#">MONOLITH TATTOO</a>
+<div class="hidden md:flex space-x-8 items-center">
+<a class="text-primary font-bold border-b border-primary pb-1 font-label-md text-label-md uppercase tracking-widest transition-colors duration-300" href="#">Artists</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md uppercase tracking-widest duration-300" href="#">Shop</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md uppercase tracking-widest duration-300" href="#">FAQ</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md uppercase tracking-widest duration-300" href="#">Contact</a>
+</div>
+<button class="bg-primary text-background font-label-sm text-label-sm uppercase tracking-widest py-3 px-6 hover:bg-tertiary-fixed transition-colors rounded-DEFAULT">
+                Book Now
+            </button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero & Biography -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 mb-32 items-center fade-in-up">
+<div class="relative w-full aspect-[3/4] md:aspect-auto md:h-[800px] overflow-hidden border border-border-muted">
+<img alt="Portrait of Elias Vance" class="w-full h-full object-cover filter grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVUKf4oikc0kHaYLDDmQM18g1eGdxbyYVeH5fKT9ieY_ncYcFOkemiv3qvBVyqqVAsgwIoHoouHponnvTsHmNetYdb3yBxouloWuri80X3kl53whQ4OOYo4xWKqajfIEqLMhvRND2kioLkv6xVI_ck9bo78TY4vwP4mxED_vMvUc2uG9_5pnEj_kZ4PCjPUb-z43H9aaTF-HL66YLTKs6__W1SfEz0vCLgvf47HzfeWQHtPx4_p4HfBtycpxhKIL3cBe5mwEhdkhA6"/>
+</div>
+<div class="flex flex-col justify-center space-y-12">
+<div>
+<h1 class="font-display text-[4rem] md:text-[6rem] leading-none text-primary mb-4 tracking-tighter uppercase">Elias<br/>Vance</h1>
+<p class="font-label-md text-label-md text-text-muted uppercase tracking-widest">Master Artist — Black &amp; Grey Realism</p>
+</div>
+<div class="space-y-6 font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+<p>
+                        With over a decade of dedication to the craft, Elias Vance has established a signature style that bridges the gap between hyper-realistic portraiture and the stark, dynamic energy of contemporary fine-line work.
+                    </p>
+<p>
+                        His approach is deeply rooted in tonal contrast, utilizing absolute blacks and subtle gray washes to create depth that defies the skin's two-dimensional surface. Specializing in dark surrealism, architectural geometry, and meticulous botanical illustrations, Elias approaches every piece as a permanent architectural endeavor.
+                    </p>
+</div>
+<div>
+<button class="border border-primary text-primary hover:bg-primary hover:text-background transition-colors duration-300 font-label-md text-label-md uppercase tracking-widest py-4 px-8 rounded-DEFAULT">
+                        Book This Artist
+                    </button>
+</div>
+</div>
+</section>
+<!-- Projects & Portfolio -->
+<section class="fade-in-up delay-200">
+<div class="mb-12 border-b border-border-muted pb-4 flex justify-between items-end">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase tracking-tight">Recent Works</h2>
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-widest">Selected Archives</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[2px] bg-border-muted border border-border-muted">
+<div class="portfolio-item bg-background aspect-[4/5]">
+<img alt="Black and grey samurai portrait tattoo" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACxAaYQ7WcG0PLTbPqEre7ihoqPoMtmIAZ1ukiBMpv79QYIcMl35DuOkEp32TLEAWjDdDdvK3aVhlX8cG6bFoiXGvtPDwoWhdatEhJdPSfRLeu6d6G4dXAumpKskF7wX9dz1K7vkSpaX9Jx8Xs_BMItk3Hu-_u20zPk21CaiNw5w9FnnIq7B0m8l3zQeFh1KSOSwr-vISOnb30gYUf3CfOVMaT4ff8XNeNevIjzO6s07vvcJFjVdFGpl7DY4RiCIVoI2VpcgXhCovb"/>
+<div class="portfolio-overlay">
+<div>
+<p class="font-headline-md text-headline-md text-primary mb-1">Ronin Echo</p>
+<p class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-widest">Fine Line Realism</p>
+</div>
+</div>
+</div>
+<div class="portfolio-item bg-background aspect-[4/5]">
+<img alt="Detailed black and grey samurai landscape sleeve tattoo" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdGr6wEnGxUj95SPkk31SU2GbZ59as2-_pTnhIUx86w8fxjjZb04sUKgxrascse2MUfiUMQ7VYReOny_9hvsvSGjtn8NOXdORyyGzP40euKG68W6z7dd09P_MhrVwhWPpi_b4l5fXkI-Aqpy3_xkUnbg2vAYeDe49GHt0zjQAYgsEGXZhFAauFmdk4HTFQOl0SircND1Bz-Iz_bYbRDErejLIMll_GCbVMkC_YseBrc320BiRQYULVSdOtPswOJ6OBeqItHJZXYwpK"/>
+<div class="portfolio-overlay">
+<div>
+<p class="font-headline-md text-headline-md text-primary mb-1">Kyoto Shadows</p>
+<p class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-widest">Full Sleeve • Scenic</p>
+</div>
+</div>
+</div>
+<div class="portfolio-item bg-background aspect-[4/5]">
+<img alt="Geometric mandala dotwork shoulder tattoo" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR-hlXnmq3M5PIoF6W_Mid-D-gJomsXECN5a_sUIN1Eufi5QQVFyfPmXYeAkBmVrggcUeiAiqrv33DtMpRv5jD1omsO3gsgrkkPGmUt33HUn3Ns_mWCBzlzD56Rw0Ho661ikZDYTgQEuD4dfGP28dR44ovhjQ3c1v5Z752puxHrYKCc9ivlE3msr1YzJD9_C22zmdl872NAFUa4DymZBifpwuni1aWWnt-_EHikheXP1lc79XE9Xbc4yoM6X0_r3Gis6Y9x_3Ovv94"/>
+<div class="portfolio-overlay">
+<div>
+<p class="font-headline-md text-headline-md text-primary mb-1">Sacred Geometry</p>
+<p class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-widest">Dotwork • Geometric</p>
+</div>
+</div>
+</div>
+<div class="portfolio-item bg-background aspect-[4/5]">
+<img class="w-full h-full object-cover grayscale" data-alt="Close up of a black and grey realism tattoo featuring a skull and intricate floral patterns on a forearm. High contrast lighting, sharp details, monochrome aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk-wnlhuXs8u_5LuhBDmgYd8VElL-Uk84lpz2unxVldA_R0H7EOyK1QR37tTUOldKGnFrgw4nyfVorVmZsySFMH1FX4K_bcRKX8cLeJA97rNl1cbi5uRy_hZOg5mUwt6r3lVp3a6fGpxZAM6oFsRw5C0Foi91hfvuHzkp3OXLDSfG5p-IWy5Dp-iYoWd1vz44Fp4nywGYzbHOIaQabplCc0hHCG4MNLoKzb65uO_mfHABi1TtBUYeUvCu3Yu9ff3kqXD_QA50I-PjP"/>
+<div class="portfolio-overlay">
+<div>
+<p class="font-headline-md text-headline-md text-primary mb-1">Vanitas</p>
+<p class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-widest">Dark Surrealism</p>
+</div>
+</div>
+</div>
+<div class="portfolio-item bg-background aspect-[4/5] md:col-span-2">
+<img class="w-full h-full object-cover grayscale" data-alt="Wide shot of a back piece tattoo featuring complex gothic architecture and dark abstract elements. High key lighting highlighting the texture of the skin and the deep blacks of the ink." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF1qcfojjSP0te6XQw9eF1vfWyG3qo5BMQ_CvzR6AFnYiGcQVsPO9d5QXTWgzeMgtGHYFpitiPwUSKgQNnY2zCfY7Phq6oOgfYIm3ciAr3OFPwEOUlcQXhEgED6LgY_WdYpEhFoyhhPvrS1F8CdsEyrxtDjEGE50kslIwk86Wpio13w0N4vh796wl7sHMKbGUHhYw9Vv3e2zsxiurQtS76qJ5Bwyy4NraLDJkUYRdsXuHeQsG0O5ljGQLe-s5D2BrVQUwwXluC8Sxw"/>
+<div class="portfolio-overlay">
+<div>
+<p class="font-headline-md text-headline-md text-primary mb-1">Cathedral of the Mind</p>
+<p class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-widest">Large Scale • Architectural</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-center">
+<button class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md uppercase tracking-widest border-b border-border-muted hover:border-primary pb-1">
+                    Load More Projects
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background w-full py-20 border-t border-border-muted fade-in-up">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-6 flex flex-col justify-between">
+<a class="font-display text-headline-lg text-primary tracking-tighter mb-8 block" href="#">MONOLITH TATTOO</a>
+<p class="font-body-md text-body-md text-text-muted">
+                    © 2024 MONOLITH TATTOO STUDIO. ALL RIGHTS RESERVED.
+                </p>
+</div>
+<div class="md:col-span-6 flex flex-col md:items-end justify-between space-y-8 md:space-y-0">
+<div class="flex flex-col md:flex-row gap-6 md:gap-12">
+<a class="font-body-md text-body-md text-text-muted hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary transition-colors" href="#">Studio Etiquette</a>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary transition-colors" href="#">Careers</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Intersection Observer for scroll animations
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body></html>

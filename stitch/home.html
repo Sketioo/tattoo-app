@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MONOLITH TATTOO STUDIO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Hide scrollbar for clean aesthetic */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            background-color: #000000;
+        }
+        .faq-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out, margin 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .faq-content.open {
+            max-height: 200px; /* Arbitrary large enough height */
+            opacity: 1;
+            margin-top: 1rem;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#1a1c1c",
+                    "secondary-fixed-dim": "#c0c7d3",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-low": "#1c1b1b",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "background": "#000000",
+                    "on-surface": "#e5e2e1",
+                    "on-primary": "#2f3131",
+                    "surface-variant": "#353434",
+                    "on-secondary-fixed-variant": "#404752",
+                    "on-error": "#690005",
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface-container": "#201f1f",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "on-tertiary-container": "#636565",
+                    "text-muted": "#9CA3AF",
+                    "border-muted": "#1F2937",
+                    "surface-tint": "#c6c6c7",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#151c25",
+                    "surface-container-highest": "#353434",
+                    "outline-variant": "#444748",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-surface-variant": "#c4c7c8",
+                    "surface-bright": "#3a3939",
+                    "primary": "#ffffff",
+                    "surface-dim": "#141313",
+                    "on-secondary": "#2a313b",
+                    "secondary-fixed": "#dce3f0",
+                    "on-primary-fixed-variant": "#454747",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary": "#2f3131",
+                    "secondary": "#c0c7d3",
+                    "tertiary": "#ffffff",
+                    "outline": "#8e9192",
+                    "tertiary-container": "#e2e2e2",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-primary-container": "#636565",
+                    "on-secondary-container": "#afb5c2",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container-high": "#2a2a2a",
+                    "inverse-primary": "#5d5f5f",
+                    "surface": "#0A0A0A",
+                    "primary-container": "#e2e2e2",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-background": "#e5e2e1",
+                    "primary-fixed": "#e2e2e2",
+                    "secondary-container": "#404752"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Geist", "sans-serif"],
+                    "label-sm": ["Geist", "sans-serif"],
+                    "headline-lg-mobile": ["Geist", "sans-serif"],
+                    "headline-md": ["Geist", "sans-serif"],
+                    "display": ["Geist", "sans-serif"],
+                    "body-lg": ["Geist", "sans-serif"],
+                    "headline-lg": ["Geist", "sans-serif"],
+                    "label-md": ["Geist", "sans-serif"],
+                    "serif": ["Playfair Display", "serif"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary selection:text-background">
+<!-- TopNavBar Shared Component -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border-muted transition-all duration-400 ease-in-out">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 w-full max-w-container-max mx-auto">
+<a class="font-display text-headline-md text-primary tracking-tighter" href="#">MONOLITH TATTOO</a>
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md uppercase tracking-widest" href="#artists">Artists</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md uppercase tracking-widest" href="#shop">Shop</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md uppercase tracking-widest" href="#faq">FAQ</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md uppercase tracking-widest" href="#contact">Contact</a>
+</nav>
+<a class="hidden md:inline-flex bg-primary text-background px-6 py-3 font-label-sm uppercase tracking-widest hover:bg-surface-tint transition-colors" href="#book">Book Now</a>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="h-screen w-full flex flex-col justify-center items-center noise-bg px-margin-mobile md:px-margin-desktop text-center pt-20 relative">
+<div class="fade-in-up">
+<h1 class="font-display text-display md:text-[8rem] text-primary tracking-tighter leading-none mb-4 uppercase">Monolith</h1>
+<p class="font-label-md text-label-md text-text-muted uppercase tracking-widest mb-12">123 Lexington Ave, New York, NY</p>
+<a class="inline-block border-2 border-primary text-primary px-8 py-4 font-label-sm uppercase tracking-widest hover:bg-primary hover:text-background transition-colors duration-300" href="#book">Make an Appointment</a>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+<span class="material-symbols-outlined text-primary">arrow_downward</span>
+</div>
+</section>
+<!-- Artists Section -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-border-muted" id="artists">
+<div class="flex justify-between items-end mb-16 fade-in-up">
+<h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-primary uppercase">The Artists</h2>
+<a class="hidden md:flex items-center gap-2 text-text-muted hover:text-primary transition-colors font-label-sm uppercase tracking-widest" href="#">View Roster <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Artist Card 1 -->
+<div class="group fade-in-up">
+<div class="aspect-[3/4] mb-4 overflow-hidden border border-border-muted bg-surface">
+<img alt="Artist Portrait" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="A striking black and white studio portrait of a heavily tattooed male artist looking intensely at the camera. The lighting is high-contrast, casting deep shadows against a pure black background, emphasizing the technical precision and modern austerity of the aesthetic. The mood is serious and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGlkljkBJe3gwQ02n21RXemyyHVeF1iJ2M2JTkp_UupjUwvXYz8gqQnq2vEUeobFll6jMqE9pVdjLft4KXQQQXm8cx1CDX6Fs7uQO6ZCMZbTE6Z8C26ezjyhENwkhIze_FlX6e-6kS20H7zDFSaf_dq-1m3lyx0tVP3fGljE98vw3pDa6YM-ywroudO0ESiesz5O5YP0Ud42HXlbN2SAFf7VPiRjWXmQ4wHcY6pBCSAQ8tq4JvzFKmUcv6TEwJ1rXEM6qhiA1emIN4"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Elias Vance</h3>
+<p class="font-body-md text-body-md text-text-muted mb-4">Specializes in black and gray realism</p>
+<a class="inline-flex items-center gap-2 font-label-sm text-primary uppercase tracking-widest hover:text-text-muted transition-colors" href="#">View Gallery <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<!-- Artist Card 2 -->
+<div class="group fade-in-up" style="transition-delay: 100ms;">
+<div class="aspect-[3/4] mb-4 overflow-hidden border border-border-muted bg-surface">
+<img alt="Artist Portrait" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="A striking black and white studio portrait of a female artist with intricate neck tattoos looking thoughtfully off-camera. The lighting is high-contrast, casting deep shadows against a pure black background, emphasizing the technical precision and modern austerity of the aesthetic. The mood is contemplative and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSrH3e2dk4LfkEi2os1Ux_035LJ5SCkodTb8P32P6DTKqxXizSgVbsTPuqu-tyjd8bbtJB_vmvovQprFjmXh682t4t_S9v8SoKa5r8Nam86AX2vHBaUt23vBC65bGpLL7-aLwI_5kBqK-oEZILP0gJMx1hkBI9xFY_E14yH48ZR_l051gVmZEa8ujGMAFs4cNxbhM59gKHeU1P1kohVdbZF-S0p4O8fQCs-owDSJgrr2AavUqChW-Tmv7485g1wl_47V-lhlMM7yZ_"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Sarah Chen</h3>
+<p class="font-body-md text-body-md text-text-muted mb-4">Specializes in fine line geometric</p>
+<a class="inline-flex items-center gap-2 font-label-sm text-primary uppercase tracking-widest hover:text-text-muted transition-colors" href="#">View Gallery <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<!-- Artist Card 3 -->
+<div class="group fade-in-up" style="transition-delay: 200ms;">
+<div class="aspect-[3/4] mb-4 overflow-hidden border border-border-muted bg-surface">
+<img alt="Artist Portrait" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="A striking black and white studio portrait of a rugged male artist with a beard and dark clothing. The lighting is high-contrast, casting deep shadows against a pure black background, emphasizing the technical precision and modern austerity of the aesthetic. The mood is intense and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEku3gGmmXM44bn0lH4944TF-_rDApKHTB2yrQIoTshfqVyewDKse7vpmgcWQNKcQODNhiBEnfU_pcgM7c8JW83Pwl1pCFWzUNLzMTwSJitcan5O7d1YRHvavDaTdpNCswy5dKLsR9R-9ub8o3nSIguAwpU1--qnYq9_ggAejZ9nmO4ghAJKeJDQwsDsuh7iIJouZBZ_iLM5Bk8fWSyMN925XxyXNVmgrn_DhptkyJcd7FYHdbE9FxTyI99s-EuSkHpXKGsb2tDOMR"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Marcus Thorne</h3>
+<p class="font-body-md text-body-md text-text-muted mb-4">Specializes in dark illustrative</p>
+<a class="inline-flex items-center gap-2 font-label-sm text-primary uppercase tracking-widest hover:text-text-muted transition-colors" href="#">View Gallery <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<!-- Artist Card 4 -->
+<div class="group fade-in-up" style="transition-delay: 300ms;">
+<div class="aspect-[3/4] mb-4 overflow-hidden border border-border-muted bg-surface">
+<img alt="Artist Portrait" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="A striking black and white studio portrait of a young female artist looking directly at the camera with a neutral expression. The lighting is high-contrast, casting deep shadows against a pure black background, emphasizing the technical precision and modern austerity of the aesthetic. The mood is confident and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_1fxzSTr4NI1TTtzyCDi3YhIHQ3z6hgW-4kepdQuT57nIvQaBuPMA7dZju3QqogARZ2TQ_ft2d4UoSpli-JqZixjFD8DWP-22s3XjEB-uUYFIbRLWBcgRpGuPaRBqNUgS84w8PD5qy8n3-BBhAmnu1eepHDDaGQ2uF5mn_FlmVCBZdy442IHKsDNfyV6ySDwGbtWEFTpG5PrakFbAGa9MWr8edVaTXNFDhL6kSNTRHUMfKKNdeVnt9f3BWWSnqeeZVf28322U8LPb"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Lena Rostova</h3>
+<p class="font-body-md text-body-md text-text-muted mb-4">Specializes in minimalist dotwork</p>
+<a class="inline-flex items-center gap-2 font-label-sm text-primary uppercase tracking-widest hover:text-text-muted transition-colors" href="#">View Gallery <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</section>
+<!-- Shop Section -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-border-muted" id="shop">
+<div class="flex justify-between items-end mb-16 fade-in-up">
+<h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-primary uppercase">Shop</h2>
+<a class="hidden md:flex items-center gap-2 text-text-muted hover:text-primary transition-colors font-label-sm uppercase tracking-widest" href="#">View All <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group fade-in-up">
+<div class="aspect-square mb-6 overflow-hidden border border-border-muted bg-surface flex items-center justify-center p-8">
+<img alt="Monolith Essential Tee" class="w-full h-full object-contain grayscale transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3bRMiWkbIVzRTz0ezIFn3mpAp6p3xQQGGDwxc2zu7xhHp0BNGXf5JBS1EnOHHDwfHfMIEL_D4j4wWDN_dPBLiGgLEEzJBJ6eX2ruDuQ8LDuuYdnGMy_ZPrmbrUytwc9UE-YH4DPnky-Kqkzn1wPtBj7Eq7yJqw4I5jci7g-3sVksA1dyeelHf8TYm8cby2kYaSCQfdrCcYtmPoOja-m2t1eSSoMaM4apGpIcOD27IqIFK2g0BThIxNSVwDZJARrsSYp4eMcvAfUll"/>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-[18px] text-primary mb-1">Monolith Essential Tee</h3>
+<p class="font-body-md text-text-muted">$35.00</p>
+</div>
+</div>
+<button class="w-full border border-primary text-primary py-3 font-label-sm uppercase tracking-widest hover:bg-primary hover:text-background transition-colors duration-300">Shop Now</button>
+</div>
+<!-- Product Card 2 -->
+<div class="group fade-in-up" style="transition-delay: 100ms;">
+<div class="aspect-square mb-6 overflow-hidden border border-border-muted bg-surface flex items-center justify-center p-8">
+<img alt="Aftercare Balm" class="w-full h-full object-contain grayscale transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaHqioQQZ-7NgqYd89IzvpVj-4pIz5v3Zw8q3RyOnie0JphZqCSN7JQ64XqehxFmzpv59K-Lh4C3tf592K4Dadj5hoiU2VAjW1TQuqXzaXgr3NTQME-lwSpulvOExhm1TUS6haFW3ZKBZE6NlQ7yiTkuVprI_amGT0TFBWF8bOl7CgnO7mIhXAYfoU86CBpwneAYlCdOxMd62PskSKX4Tum6Kjx2XEgAmCZoDI77hg-dpfBSmsJbDwAEH5Sn62mxOQ2G7nvCtMubhm"/>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-[18px] text-primary mb-1">Premium Aftercare Balm</h3>
+<p class="font-body-md text-text-muted">$22.00</p>
+</div>
+</div>
+<button class="w-full border border-primary text-primary py-3 font-label-sm uppercase tracking-widest hover:bg-primary hover:text-background transition-colors duration-300">Shop Now</button>
+</div>
+<!-- Product Card 3 -->
+<div class="group fade-in-up" style="transition-delay: 200ms;">
+<div class="aspect-square mb-6 overflow-hidden border border-border-muted bg-surface flex items-center justify-center p-8">
+<img alt="Studio Print" class="w-full h-full object-contain grayscale transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwEl06y7nLSREU19cKknB5MZrqCTiU61pixEydv1yKZWzSe6GdDDfRKFMJVJ6JcvOGGX4i9qMYerPxRpIkBbiI-5iXZpyNpq-kBD5VArJbANlsbsbAbAVbRI-1SOziTKnZhSLptmScyw8TlHgDi_E8fD71Kk4bnGH_ri4RborwYA-QtPu9Qd43X6qb8BmrIFrYtPcpVzmKi17D2exHDxa-SoBnV3Sb5FTbazQHw4nJPQSQsoYW66YZBhQ65457yjVVGMRGF2h5ThBE"/>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-[18px] text-primary mb-1">Limited Studio Print</h3>
+<p class="font-body-md text-text-muted">$45.00</p>
+</div>
+</div>
+<button class="w-full border border-primary text-primary py-3 font-label-sm uppercase tracking-widest hover:bg-primary hover:text-background transition-colors duration-300">Shop Now</button>
+</div>
+</div>
+</section>
+<!-- Press / Testimonials Section -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-t border-border-muted text-center" id="press">
+<div class="max-w-4xl mx-auto fade-in-up">
+<h2 class="font-serif text-3xl md:text-5xl lg:text-6xl text-primary italic leading-tight mb-16">
+"The gold standard of modern tattooing."
+</h2>
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-60">
+<div class="font-display text-xl uppercase tracking-widest text-text-muted">Vogue</div>
+<div class="font-display text-xl uppercase tracking-widest text-text-muted">GQ</div>
+<div class="font-display text-xl uppercase tracking-widest text-text-muted">Vice</div>
+<div class="font-display text-xl uppercase tracking-widest text-text-muted">Dazed</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto border-t border-border-muted" id="faq">
+<div class="fade-in-up mb-16 text-center">
+<h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-primary uppercase">FAQ</h2>
+</div>
+<div class="flex flex-col gap-4">
+<!-- FAQ Item 1 -->
+<div class="border-b border-border-muted pb-4 fade-in-up">
+<button class="faq-toggle w-full flex justify-between items-center text-left hover:text-primary transition-colors focus:outline-none">
+<span class="font-headline-md text-lg text-primary">How do I book an appointment?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-300">add</span>
+</button>
+<div class="faq-content text-text-muted font-body-md">
+Appointments can be requested through our booking form. Select your preferred artist, provide a brief description of your concept, size, and placement. We will get back to you within 48 hours to discuss scheduling.
+</div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="border-b border-border-muted pb-4 fade-in-up" style="transition-delay: 100ms;">
+<button class="faq-toggle w-full flex justify-between items-center text-left hover:text-primary transition-colors focus:outline-none">
+<span class="font-headline-md text-lg text-primary">What is the age requirement?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-300">add</span>
+</button>
+<div class="faq-content text-text-muted font-body-md">
+You must be at least 18 years old to get tattooed at Monolith. A valid state or federal ID is required at the time of your appointment. No exceptions.
+</div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="border-b border-border-muted pb-4 fade-in-up" style="transition-delay: 200ms;">
+<button class="faq-toggle w-full flex justify-between items-center text-left hover:text-primary transition-colors focus:outline-none">
+<span class="font-headline-md text-lg text-primary">How does pricing work?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-300">add</span>
+</button>
+<div class="faq-content text-text-muted font-body-md">
+Pricing varies by artist, complexity, and size of the design. Our minimum shop fee is $150. Hourly rates and day rates are determined individually by each artist. An estimate will be provided during your consultation.
+</div>
+</div>
+<!-- FAQ Item 4 -->
+<div class="border-b border-border-muted pb-4 fade-in-up" style="transition-delay: 300ms;">
+<button class="faq-toggle w-full flex justify-between items-center text-left hover:text-primary transition-colors focus:outline-none">
+<span class="font-headline-md text-lg text-primary">What is your aftercare protocol?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-300">add</span>
+</button>
+<div class="faq-content text-text-muted font-body-md">
+Keep the bandage on for the time specified by your artist. Wash gently with unscented antibacterial soap and apply a very thin layer of our recommended aftercare balm 2-3 times a day. Avoid direct sunlight and submerged water for at least two weeks.
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Shared Component -->
+<footer class="w-full py-20 bg-background border-t border-border-muted">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto fade-in-up">
+<!-- Newsletter -->
+<div class="md:col-span-4 mb-10 md:mb-0">
+<h4 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-4">Newsletter</h4>
+<form class="flex border-b border-border-muted focus-within:border-primary transition-colors">
+<input class="bg-transparent border-none outline-none w-full py-2 font-body-md text-primary placeholder:text-text-muted focus:ring-0 px-0" placeholder="ENTER EMAIL" type="email"/>
+<button class="font-label-sm text-primary uppercase tracking-widest hover:text-text-muted px-2" type="submit">Join</button>
+</form>
+</div>
+<!-- Center Info -->
+<div class="md:col-span-4 text-center mb-10 md:mb-0">
+<div class="font-display text-headline-md text-primary mb-4 tracking-tighter">MONOLITH TATTOO</div>
+<p class="font-body-md text-text-muted mb-1">123 Lexington Ave, New York, NY</p>
+<p class="font-body-md text-text-muted">Tue-Sun 11 AM - 8 PM</p>
+</div>
+<!-- Links & Socials -->
+<div class="md:col-span-4 md:text-right flex flex-col md:items-end justify-between">
+<div class="flex flex-col gap-2 mb-8 md:mb-0">
+<a class="font-body-md text-text-muted hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-text-muted hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-text-muted hover:text-primary transition-colors" href="#">Studio Etiquette</a>
+<a class="font-body-md text-text-muted hover:text-primary transition-colors" href="#">Careers</a>
+</div>
+<p class="font-label-sm text-label-sm text-text-muted uppercase tracking-widest mt-auto">© 2024 MONOLITH TATTOO STUDIO. ALL RIGHTS RESERVED.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Intersection Observer for fade-in animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                observer.observe(el);
+            });
+
+            // FAQ Accordion Toggle
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    const icon = toggle.querySelector('.material-symbols-outlined');
+                    
+                    const isOpen = content.classList.contains('open');
+                    
+                    // Close all others
+                    document.querySelectorAll('.faq-content').forEach(c => {
+                        c.classList.remove('open');
+                    });
+                    document.querySelectorAll('.faq-toggle .material-symbols-outlined').forEach(i => {
+                        i.textContent = 'add';
+                        i.style.transform = 'rotate(0deg)';
+                    });
+
+                    if (!isOpen) {
+                        content.classList.add('open');
+                        icon.textContent = 'remove';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kenji Sato - Artist Detail | MONOLITH</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "secondary": "#dac49b",
+                "secondary-fixed": "#f7e0b5",
+                "error": "#ffb4ab",
+                "primary-fixed": "#e2e2e2",
+                "surface-container": "#201f1f",
+                "surface": "#131313",
+                "outline-variant": "#444748",
+                "inverse-primary": "#5d5f5f",
+                "error-container": "#93000a",
+                "surface-dim": "#131313",
+                "inverse-surface": "#e5e2e1",
+                "secondary-fixed-dim": "#dac49b",
+                "on-surface": "#e5e2e1",
+                "background": "#131313",
+                "surface-container-low": "#1c1b1b",
+                "primary-container": "#e2e2e2",
+                "tertiary-container": "#ffdad5",
+                "surface-container-high": "#2a2a2a",
+                "on-error-container": "#ffdad6",
+                "on-primary": "#2f3131",
+                "surface-container-lowest": "#0e0e0e",
+                "secondary-container": "#544525",
+                "surface-variant": "#353534",
+                "surface-tint": "#c6c6c7",
+                "primary": "#ffffff",
+                "on-surface-variant": "#c4c7c8",
+                "on-background": "#e5e2e1",
+                "on-tertiary-fixed": "#410002",
+                "tertiary-fixed": "#ffdad5",
+                "tertiary": "#ffffff",
+                "on-tertiary-fixed-variant": "#93000a",
+                "on-error": "#690005",
+                "on-secondary-container": "#c8b38a",
+                "on-primary-container": "#636565",
+                "on-primary-fixed-variant": "#454747",
+                "on-secondary": "#3c2e11",
+                "on-tertiary-container": "#c71619",
+                "on-tertiary": "#690005",
+                "outline": "#8e9192",
+                "on-secondary-fixed": "#251a01",
+                "surface-container-highest": "#353534",
+                "on-primary-fixed": "#1a1c1c",
+                "tertiary-fixed-dim": "#ffb4ab",
+                "inverse-on-surface": "#313030",
+                "on-secondary-fixed-variant": "#544525",
+                "surface-bright": "#3a3939",
+                "primary-fixed-dim": "#c6c6c7"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "container-max": "1440px",
+                "unit": "4px",
+                "margin-mobile": "20px",
+                "margin-desktop": "64px",
+                "gutter": "24px"
+        },
+        "fontFamily": {
+                "headline-md": [
+                        "Geist"
+                ],
+                "headline-lg": [
+                        "Geist"
+                ],
+                "headline-lg-mobile": [
+                        "Geist"
+                ],
+                "label-sm": [
+                        "JetBrains Mono"
+                ],
+                "display-lg": [
+                        "Geist"
+                ],
+                "body-md": [
+                        "Geist"
+                ],
+                "body-lg": [
+                        "Geist"
+                ]
+        },
+        "fontSize": {
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.4",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "40px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "32px",
+                        {
+                                "lineHeight": "1.2",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "0.1em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "display-lg": [
+                        "72px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.04em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        /* Setup intersection observer for scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Custom scrollbar for masonry if needed, but going pure grid for masonry look */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: theme('spacing.gutter');
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: theme('spacing.gutter');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-background/80 backdrop-blur-md border-b border-surface-variant">
+<div class="text-headline-md font-headline-md font-bold tracking-tighter text-primary">MONOLITH</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-sm text-label-sm text-primary font-bold border-b border-primary pb-1 uppercase" href="#">Artists</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300 uppercase" href="#">Gallery</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300 uppercase" href="#">Studio</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300 uppercase" href="#">Aftercare</a>
+</div>
+<button class="font-label-sm text-label-sm text-background bg-primary px-4 py-2 rounded scale-95 transition-transform hover:scale-100 hidden md:block uppercase">
+            Book Now
+        </button>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</nav>
+<!-- Main Content -->
+<main class="pt-24 pb-20">
+<!-- Hero Section -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-32 reveal active">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<!-- Artist Portrait -->
+<div class="md:col-span-5 h-[60vh] md:h-[80vh] relative border border-surface-variant overflow-hidden">
+<img alt="Moody, high-contrast black and white portrait of a seasoned male tattoo artist" class="w-full h-full object-cover grayscale opacity-90 hover:opacity-100 transition-opacity duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0EoCucmrIaGG7OOOuoLGpProKw2ElpV-D8BNAzDJUR_UQNEguWm4q8JB8D9zS7q-_r3xTuIZ_v0ZFOmGiLNnbCuT-wzDY8hR9K8wzs4CCVlN4z1h3eCfWUkHUZOdviO9BCrORLQqm8q4Rz0YYut9m42CMsMZeIBi2vcPyf6ofDu2KqbBir4h6wTAAC1qp0PRX6_5xqfCwFqdPjuMAvc3xDI1zzWYy8cw0ZjnouZVbSEk-40wUAZU7ULgiLGFdUkPRePTDETmkYUcN"/>
+<!-- Decorative corner accent -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary m-4"></div>
+</div>
+<!-- Artist Info -->
+<div class="md:col-span-7 flex flex-col justify-center mt-12 md:mt-0 md:pl-12">
+<h1 class="font-display-lg text-display-lg text-primary mb-6 uppercase tracking-tighter">Kenji Sato</h1>
+<div class="flex flex-wrap gap-4 mb-8">
+<div class="border border-surface-variant px-4 py-2 rounded-sm bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Experience</span>
+<span class="font-label-sm text-label-sm text-primary ml-2 uppercase font-bold">20 Years</span>
+</div>
+<div class="border border-surface-variant px-4 py-2 rounded-sm bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Specialty</span>
+<span class="font-label-sm text-label-sm text-primary ml-2 uppercase font-bold">Neo-Traditional Japanese</span>
+</div>
+<div class="border border-surface-variant px-4 py-2 rounded-sm bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Base</span>
+<span class="font-label-sm text-label-sm text-primary ml-2 uppercase font-bold">Tokyo</span>
+</div>
+</div>
+<div class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12 space-y-6">
+<p class="">With over two decades dedicated to the craft, Kenji Sato represents the pinnacle of Neo-Traditional Japanese tattooing. Forging his path in the underground studios of Tokyo, his work bridges the ancient techniques of Irezumi with contemporary illustrative sensibilities.</p>
+<p class="">His distinctive style is characterized by dense, high-contrast blackwork, impeccable linework, and compositions that flow seamlessly with human anatomy. Kenji does not merely ink skin; he designs permanent, structural art pieces.</p>
+</div>
+<div>
+<button class="border border-primary text-primary bg-transparent px-8 py-4 font-label-sm text-label-sm uppercase tracking-wider hover:bg-primary hover:text-background transition-colors duration-300">
+                            Book This Artist
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- The Tradition of Irezumi Section -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-32 reveal">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-center bg-surface-container-low p-8 md:p-16 border border-surface-variant">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6 uppercase tracking-tight">The Tradition of Irezumi</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Kenji’s approach to Irezumi is deeply rooted in respect for the narrative traditions of Japanese folklore, yet fiercely modern in its execution. By stripping away the vivid colors typical of traditional Japanese work, he forces the eye to appreciate the sheer structural power of the design.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Yokai, oni, and mythological beasts are rendered not as flat illustrations, but as volumetric entities existing on the landscape of the body. This is storytelling through contrast and form.</p>
+</div>
+<div class="relative h-[400px] border border-surface-variant overflow-hidden">
+<img alt="Abstract detail of sharp linework and shading" class="w-full h-full object-cover grayscale opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0_Om5MeSkKoTtiw1bN_45qHJQ6nw3t-fXFnFyLN1Qm8tR_3AOruX4PvXyUwVw8zviMGTOu_4-07W39KczOoS0tn3_MHNpCJozoa4L1wsu491-HEgKDJ1rBnkymlzcxAqCwuXVORmco7Ypa-Dnt3KEfEw-PT25DpiVWJcHjNmSD28hhDTLGhirDybWzjJkmM7HGINFnHqUd4Qczi7qTQ-XN9m5riuatlHqX6t1ZSRw-3JbqXmEEVyRRThIgV9Rc7C5309SemfgxcPJ"/>
+</div>
+</div>
+</section>
+<!-- Quote Divider -->
+<section class="py-24 border-y border-surface-variant bg-surface-container-low reveal mb-32 active">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-6 opacity-50" data-icon="format_quote">format_quote</span>
+<blockquote class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary max-w-4xl mx-auto leading-tight">
+                    "Every stroke tells a story of tradition, refined for the modern age. We remove the color to reveal the structure."
+                </blockquote>
+</div>
+</section>
+<!-- Awards & Recognition Section -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-32 reveal">
+<div class="border-t border-b border-surface-variant py-16">
+<h2 class="font-headline-md text-headline-md text-primary uppercase tracking-wider mb-12 text-center">Awards &amp; Recognition</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+<div class="p-6">
+<div class="font-headline-lg text-headline-lg text-secondary mb-2">2022</div>
+<div class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Best Blackwork</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Tokyo International Tattoo Expo</div>
+</div>
+<div class="p-6 md:border-l md:border-r border-surface-variant">
+<div class="font-headline-lg text-headline-lg text-secondary mb-2">2019</div>
+<div class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Master of Irezumi Award</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Asian Tattoo Convention</div>
+</div>
+<div class="p-6">
+<div class="font-headline-lg text-headline-lg text-secondary mb-2">20+</div>
+<div class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Years of Excellence</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Dedicated to the evolution of the craft</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Works - Masonry Grid -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-32 reveal active">
+<div class="flex justify-between items-end mb-12 border-b border-surface-variant pb-4">
+<h2 class="font-headline-md text-headline-md text-primary uppercase tracking-wider">Selected Works</h2>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2 uppercase tracking-widest" href="#">
+                    VIEW FULL GALLERY <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="masonry-grid">
+<!-- Highlighted Work (Hannya) -->
+<div class="masonry-item relative group border border-surface-variant overflow-hidden bg-surface-container-low">
+<img alt="Detailed black and grey tattoo of a Hannya mask with swirling smoke" class="w-full h-auto object-cover grayscale group-hover:scale-105 transition-transform duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida/ADBb0uis2A9-AuoOoUmhJZEQ5flKqDRe4cRxx3zJyke4sK8rgdMoXabB4x2ODZegW0g2uMLwaYpNdkFGKdla_7-2Ebgb6fYcpx5fMEispgWToabkV_B6J0iDZbKNaRFU_7kEtpYqM0v5Eed6UM1364d1NAgOqwrP4Twym10NxD6HG6HwShjDwEoMYxgbTCOmphPXKq1f8EQaMEp6rR1QsnR7Y32KouArP_1FirNNlXQVE3Tb7fzXAHINQDjR4Orh"/>
+<div class="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+<span class="font-label-sm text-label-sm text-primary border border-primary px-6 py-2 uppercase tracking-widest">Hannya Study</span>
+</div>
+</div>
+<!-- Kitsune Mask -->
+<div class="masonry-item relative group border border-surface-variant overflow-hidden bg-surface-container-low">
+<img alt="Detailed black and grey tattoo of a Kitsune mask with mystical flames and maple leaves" class="w-full h-auto object-cover grayscale group-hover:scale-105 transition-transform duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida/ADBb0ujRjY6kfWHyQJFMcDkLjbt26qwnnNViwH5NsTzaxGqRzxi4PBW07esVEgjbo8BXvv74DiUSAk9sFc6jwG0BUJnQMkSWcJkE1Wz3b3U4bqdPBoKIn7OPLfv9bpmr7JQGK80Vy8rWmJLrTzzCXMPsL1wt9lQtRLkEO19I03QEcET43H4Uq5t06Y3q4C_X_CsdV0Bik8IIN5I3PnXG8mOB_wBo_V851aLJTlDK7rb0Ei2ovRzuOq22g_l-sBFh"/>
+<div class="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+<span class="font-label-sm text-label-sm text-primary border border-primary px-6 py-2 uppercase tracking-widest">Kitsune Mask</span>
+</div>
+</div>
+<!-- Placeholder Masonry Items for structural demonstration -->
+<div class="masonry-item relative group border border-surface-variant overflow-hidden bg-surface-container-low aspect-square"><img alt="Detailed black and grey tattoo of a Hannya mask with swirling smoke and cherry blossoms" class="w-full h-auto object-cover grayscale group-hover:scale-105 transition-transform duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida/ADBb0uis2A9-AuoOoUmhJZEQ5flKqDRe4cRxx3zJyke4sK8rgdMoXabB4x2ODZegW0g2uMLwaYpNdkFGKdla_7-2Ebgb6fYcpx5fMEispgWToabkV_B6J0iDZbKNaRFU_7kEtpYqM0v5Eed6UM1364d1NAgOqwrP4Twym10NxD6HG6HwShjDwEoMYxgbTCOmphPXKq1f8EQaMEp6rR1QsnR7Y32KouArP_1FirNNlXQVE3Tb7fzXAHINQDjR4Orh"/><div class="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm"><span class="font-label-sm text-label-sm text-primary border border-primary px-6 py-2 uppercase tracking-widest">Hannya Mask</span></div></div>
+<div class="masonry-item relative group border border-surface-variant overflow-hidden bg-surface-container-low aspect-[4/5]">
+<div class="w-full h-full bg-surface-container flex items-center justify-center">
+<div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1560707303-4e980ce87606?auto=format&amp;fit=crop&amp;q=80')] bg-cover bg-center grayscale opacity-60" data-alt="A wide shot of a sterile, minimalist tattoo studio interior in stark black and white. A heavy leather tattoo chair sits center, illuminated by harsh, precise surgical lighting. The surrounding walls are dark and unadorned, emphasizing a clinical, modern, and serious artistic environment."></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="relative py-32 border-t border-surface-variant overflow-hidden reveal active">
+<!-- Moody Background -->
+<div class="absolute inset-0 bg-surface-container-lowest z-0">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-surface-variant/20 via-background to-background"></div>
+</div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-6" data-icon="edit_calendar">edit_calendar</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6 tracking-tight uppercase">Commit to the Ink</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-xl">Consultations are strictly by appointment. Prepare your concept, and Kenji will refine it into a monolithic structure.</p>
+<button class="bg-primary text-background font-label-sm text-label-sm px-10 py-4 uppercase tracking-widest hover:bg-tertiary-fixed-dim transition-colors duration-300">
+                    Start Your Journey with Kenji
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-gutter border-t border-surface-variant bg-background">
+<div class="text-headline-md font-headline-md text-primary">MONOLITH</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 uppercase" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 uppercase" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 uppercase" href="#">Artist Portal</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 uppercase" href="#">Contact</a>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">© 2024 MONOLITH TATTOO STUDIO. PRECISION IN INK.</div>
+</footer>
+<script>
+        // Simple Intersection Observer for reveal animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+        });
+    </script>
+</body></html>
